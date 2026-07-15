@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helios — Solar System</title>
+  <meta name="description" content="A cinematic, realistic solar system explorer with glowing galaxies, lit worlds, and orbital motion." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <canvas id="space" aria-label="Interactive solar system" role="img"></canvas>
+
+    <header class="chrome top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="brand-kicker">Deep space observatory</p>
+          <h1 class="brand-title">Helios</h1>
+        </div>
+      </div>
+      <p class="status-line" id="statusLine">Sol system · live simulation</p>
+    </header>
+
+    <aside class="chrome side-rail" aria-label="System controls">
+      <div class="control-block">
+        <label class="control-label" for="speedRange">Orbital speed</label>
+        <input id="speedRange" type="range" min="0" max="8" step="0.1" value="1" />
+        <div class="control-meta">
+          <span id="speedValue">1.0×</span>
+          <button type="button" class="ghost-btn" id="pauseBtn" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label class="toggle">
+          <input type="checkbox" id="toggleOrbits" checked />
+          <span>Orbits</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggleLabels" checked />
+          <span>Labels</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="toggleAsteroids" checked />
+          <span>Belt</span>
+        </label>
+      </div>
+
+      <div class="planet-list" id="planetList" role="listbox" aria-label="Bodies"></div>
+    </aside>
+
+    <section class="detail-panel" id="detailPanel" hidden>
+      <button type="button" class="close-btn" id="closeDetail" aria-label="Close details">×</button>
+      <p class="detail-kicker" id="detailKicker">Terrestrial</p>
+      <h2 class="detail-title" id="detailTitle">Earth</h2>
+      <p class="detail-lead" id="detailLead"></p>
+      <dl class="detail-stats" id="detailStats"></dl>
+      <button type="button" class="primary-btn" id="focusBtn">Focus body</button>
+    </section>
+
+    <footer class="chrome bottom-bar">
+      <p class="hint">Drag to pan · Scroll to zoom · Click a world to inspect</p>
+      <div class="hud-readouts">
+        <span id="scaleReadout">1 AU scale</span>
+        <span id="timeReadout">Day 0</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
